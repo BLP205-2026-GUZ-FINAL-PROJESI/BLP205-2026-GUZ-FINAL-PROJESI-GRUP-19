@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 #include "modul1.h"
 
 using namespace std;
@@ -221,6 +222,62 @@ void duyuruListele() {
 
     cout << "(Bir tur tamamlandi, tekrar ilk duyuruya donuldu: "
          << ilk->metin << ")" << endl;
+}
+
+// katalogdaki tum kitaplari metin dosyasina yazar dosya yoksa dosya olusturur
+// dosya formatina gore her bir kitap bir satira yazilir ve alanlar ; ile ayriilir
+void dosyayaYaz(string dosyaAdi) {
+    if (kitapBas == NULL) {
+        cout << "Katalogda kitap yok, dosyaya yazilacak kayit bulunamadi." << endl;
+        return;
+    }
+
+    ofstream dosya(dosyaAdi.c_str());
+    if (!dosya.is_open()) {
+        cout << "Dosya acilamadi: " << dosyaAdi << endl;
+        return;
+    }
+
+    int kayitSayisi = 0;
+    KitapDugum* gecici = kitapBas;
+    while (gecici != NULL) {
+        dosya << gecici->veri.id << ";"
+              << gecici->veri.kitapAdi << ";"
+              << gecici->veri.yazarAdi << ";"
+              << gecici->veri.sayfaSayisi << endl;
+        kayitSayisi++;
+        gecici = gecici->next;
+    }
+    dosya.close();
+
+    cout << kayitSayisi << " kitap '" << dosyaAdi << "' dosyasina yazildi." << endl;
+}
+
+// dosyadan kitap bilgilerini okur ve ekrana yazdirir 
+void dosyadanOku(string dosyaAdi) {
+    ifstream dosya(dosyaAdi.c_str());
+    if (!dosya.is_open()) {
+        cout << "Dosya acilamadi: " << dosyaAdi << endl;
+        return;
+    }
+
+    string id, kitapAdi, yazarAdi, sayfaSayisi;
+    int kayitSayisi = 0;
+
+    cout << "--- " << dosyaAdi << " dosyasindaki kayitlar ---" << endl;
+    while (getline(dosya, id, ';') &&
+           getline(dosya, kitapAdi, ';') &&
+           getline(dosya, yazarAdi, ';') &&
+           getline(dosya, sayfaSayisi)) {
+        cout << id << " | " << kitapAdi << " | " << yazarAdi
+             << " | " << sayfaSayisi << " sayfa" << endl;
+        kayitSayisi++;
+    }
+    dosya.close();
+
+    if (kayitSayisi == 0) {
+        cout << "Dosyada kayit yok." << endl;
+    }
 }
 
 void modul1Menu() {
