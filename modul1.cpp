@@ -133,6 +133,59 @@ bool kitabiSil(int id) {
     return true;
 }
 
+// Katalogdaki kitap sayisini toplam syf sayisini ve ortalama syf sayisini
+// en az  syf sayisi olan ve en cok syf sayisi olan kitabi bulur 
+// sonra sayfa sayisi esiginden fazla syf sayisi olan kitaplari ayrica listeler.
+void katalogAnalizEt(int sayfaEsigi) {
+    if (kitapBas == NULL) {
+        cout << "Katalogda kitap yok, analiz yapilamadi." << endl;
+        return;
+    }
+
+    int kitapSayisi = 0;
+    int toplamSayfa = 0;
+    KitapDugum* enAz = kitapBas;
+    KitapDugum* enCok = kitapBas;
+
+    KitapDugum* gecici = kitapBas;
+    while (gecici != NULL) {
+        kitapSayisi++;
+        toplamSayfa += gecici->veri.sayfaSayisi;
+
+        if (gecici->veri.sayfaSayisi < enAz->veri.sayfaSayisi) {
+            enAz = gecici;
+        }
+        if (gecici->veri.sayfaSayisi > enCok->veri.sayfaSayisi) {
+            enCok = gecici;
+        }
+        gecici = gecici->next;
+    }
+
+    double ortalama = (double)toplamSayfa / kitapSayisi;
+
+    cout << "Toplam kitap sayisi   : " << kitapSayisi << endl;
+    cout << "Toplam sayfa sayisi   : " << toplamSayfa << endl;
+    cout << "Ortalama sayfa sayisi : " << ortalama << endl;
+    cout << "En az sayfa sayisi    : ";
+    kitapYazdir(enAz->veri);
+    cout << "En cok sayfa sayisi   : ";
+    kitapYazdir(enCok->veri);
+
+    cout << endl << sayfaEsigi << " sayfadan fazla olan kitaplar:" << endl;
+    bool bulundu = false;
+    gecici = kitapBas;
+    while (gecici != NULL) {
+        if (gecici->veri.sayfaSayisi > sayfaEsigi) {
+            kitapYazdir(gecici->veri);
+            bulundu = true;
+        }
+        gecici = gecici->next;
+    }
+    if (!bulundu) {
+        cout << "Bu esigi asan kitap yok." << endl;
+    }
+}
+
 void modul1Menu() {
     // daha sonra doldurulacak
 }
