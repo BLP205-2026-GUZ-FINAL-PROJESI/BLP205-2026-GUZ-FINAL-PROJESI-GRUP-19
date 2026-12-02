@@ -280,6 +280,181 @@ void dosyadanOku(string dosyaAdi) {
     }
 }
 
+// Kitap listesindeki tum dugumleri siler.
+void kitapListesiniTemizle() {
+    KitapDugum* gecici = kitapBas;
+    while (gecici != NULL) {
+        KitapDugum* sonraki = gecici->next;
+        delete gecici;
+        gecici = sonraki;
+    }
+    kitapBas = NULL;
+    kitapSon = NULL;
+}
+
+// Dairesel duyuru listesinisiler. 
+//Once daireyi duz liste haline getirir sonra dugumleri siler.
+void duyuruListesiniTemizle() {
+    if (sonDuyuru == NULL) {
+        return;
+    }
+    DuyuruDugum* gecici = sonDuyuru->next;
+    sonDuyuru->next = NULL;
+    while (gecici != NULL) {
+        DuyuruDugum* sonraki = gecici->next;
+        delete gecici;
+        gecici = sonraki;
+    }
+    sonDuyuru = NULL;
+}
+
+// Programin acilisinda test etmke icin ornek kitap ve duyurulari yukler.
+void modul1OrnekVeriYukle() {
+    Kitap k1 = {101, "Sefiller", "Victor Hugo", 450};
+    Kitap k2 = {102, "Simyaci", "Paulo Coelho", 190};
+    Kitap k3 = {103, "Kurk Mantolu Madonna", "Sabahattin Ali", 160};
+    Kitap k4 = {104, "Nutuk", "Mustafa Kemal Ataturk", 600};
+    Kitap k5 = {105, "Suc ve Ceza", "Fyodor Dostoyevski", 520};
+    kitabiSonaEkle(k1);
+    kitabiSonaEkle(k2);
+    kitabiSonaEkle(k3);
+    kitabiSonaEkle(k4);
+    kitabiSonaEkle(k5);
+
+    duyuruEkle("Kutuphane hafta ici 08:00 - 22:00 arasi aciktir.");
+    duyuruEkle("Final haftasinda kutuphane 24 saat acik olacaktir.");
+    duyuruEkle("Odunc alinan kitaplar 15 gun icinde iade edilmelidir.");
+}
+
+// Kullanicidan tam sayi alir. 
+//gecersiz bir giris yapilirsa hata mesaji verip tekrar ister.
+int sayiAl(string mesaj) {
+    int sayi;
+    while (true) {
+        cout << mesaj;
+        cin >> sayi;
+        if (cin.eof()) {
+            // Giris tamamen kapandiysa (Ctrl+D) sonsuz donguye girme
+            return 0;
+        }
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Gecersiz giris, lutfen bir sayi giriniz." << endl;
+        } else {
+            cin.ignore(10000, '\n');
+            return sayi;
+        }
+    }
+}
+
+// Kullanicidan yeni kitabin bilgilerini alir.
+// Ayni IDye sahip kitap varsa false dondurur.
+bool kitapBilgisiAl(Kitap& k) {
+    k.id = sayiAl("Kitap ID: ");
+    if (kitapBul(k.id) != NULL) {
+        cout << "Bu ID ile kayitli bir kitap zaten var." << endl;
+        return false;
+    }
+    cout << "Kitap adi: ";
+    getline(cin, k.kitapAdi);
+    cout << "Yazar adi: ";
+    getline(cin, k.yazarAdi);
+    k.sayfaSayisi = sayiAl("Sayfa sayisi: ");
+    if (k.sayfaSayisi <= 0) {
+        cout << "Sayfa sayisi 0'dan buyuk olmalidir." << endl;
+        return false;
+    }
+    return true;
+}
+
+// Modul 1 alt menusu ,0 secilince ana menuye doner.
 void modul1Menu() {
-    // daha sonra doldurulacak
+    string dosyaAdi = "katalog.txt";
+    int secim;
+    do {
+        cout << endl << "--- [MODUL 1: BAGLI LISTELER & DOSYA ISLEMLERI] ---" << endl;
+        cout << "1. Kitap Basa Ekle (Cift Yonlu Bagli Liste)" << endl;
+        cout << "2. Kitap Sona Ekle (Cift Yonlu Bagli Liste)" << endl;
+        cout << "3. Kitap Araya Ekle (Hedef ID Oncesine)" << endl;
+        cout << "4. Kitap Sil (ID ile)" << endl;
+        cout << "5. Kitaplari Bastan Sona Listele (next ile)" << endl;
+        cout << "6. Kitaplari Sondan Basa Listele (prev ile)" << endl;
+        cout << "7. Katalog Analizi (Toplam, Ortalama, Min, Max, Filtre)" << endl;
+        cout << "8. Duyurulari Goruntule (Dairesel Liste)" << endl;
+        cout << "9. Duyuru Ekle (Dairesel Liste)" << endl;
+        cout << "10. Katalogu Dosyaya Yaz ve Dosyadan Oku" << endl;
+        cout << "0. Ana Menuye Don" << endl;
+        secim = sayiAl("Alt Seciminiz: ");
+
+        Kitap k;
+        switch (secim) {
+            case 1:
+                if (kitapBilgisiAl(k)) {
+                    kitabiBasaEkle(k);
+                    cout << "Kitap basa eklendi." << endl;
+                }
+                break;
+            case 2:
+                if (kitapBilgisiAl(k)) {
+                    kitabiSonaEkle(k);
+                    cout << "Kitap sona eklendi." << endl;
+                }
+                break;
+            case 3: {
+                int hedefId = sayiAl("Hangi ID'li kitabin onune eklensin: ");
+                if (kitapBul(hedefId) == NULL) {
+                    cout << "Hedef kitap bulunamadi." << endl;
+                } else if (kitapBilgisiAl(k)) {
+                    kitabiArayaEkle(hedefId, k);
+                    cout << "Kitap " << hedefId << " oncesine eklendi." << endl;
+                }
+                break;
+            }
+            case 4: {
+                int id = sayiAl("Silinecek kitabin ID'si: ");
+                if (kitabiSil(id)) {
+                    cout << "Kitap silindi." << endl;
+                } else {
+                    cout << "Bu ID ile kitap bulunamadi." << endl;
+                }
+                break;
+            }
+            case 5:
+                ileriListele();
+                break;
+            case 6:
+                geriListele();
+                break;
+            case 7: {
+                int esik = sayiAl("Sayfa esigi: ");
+                katalogAnalizEt(esik);
+                break;
+            }
+            case 8:
+                duyuruListele();
+                break;
+            case 9: {
+                string metin;
+                cout << "Duyuru metni: ";
+                getline(cin, metin);
+                if (metin.empty()) {
+                    cout << "Bos duyuru eklenemez." << endl;
+                } else {
+                    duyuruEkle(metin);
+                    cout << "Duyuru eklendi." << endl;
+                }
+                break;
+            }
+            case 10:
+                dosyayaYaz(dosyaAdi);
+                dosyadanOku(dosyaAdi);
+                break;
+            case 0:
+                cout << "Ana menuye donuluyor.." << endl;
+                break;
+            default:
+                cout << "Gecersiz secim, lutfen 0-10 arasi bir sayi giriniz." << endl;
+        }
+    } while (secim != 0);
 }
