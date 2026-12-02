@@ -16,7 +16,7 @@ struct DuyuruDugum {
 
 extern KitapDugum* kitapBas;
 extern KitapDugum* kitapSon;
-extern DuyuruDugum* duyuruSon;
+extern DuyuruDugum* sonDuyuru;
 
 //kitap kataloglari
 void kitabiBasaEkle(Kitap k);

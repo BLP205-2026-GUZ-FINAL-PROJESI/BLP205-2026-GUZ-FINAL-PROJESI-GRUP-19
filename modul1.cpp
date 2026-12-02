@@ -5,7 +5,7 @@ using namespace std;
 
 KitapDugum* kitapBas = NULL;
 KitapDugum* kitapSon = NULL;
-DuyuruDugum* duyuruSon = NULL;
+DuyuruDugum* sonDuyuru = NULL;
 
 // bir kitabin bilgilerini tek satirda ekrana yazar.
 void kitapYazdir(Kitap k) {
@@ -184,6 +184,43 @@ void katalogAnalizEt(int sayfaEsigi) {
     if (!bulundu) {
         cout << "Bu esigi asan kitap yok." << endl;
     }
+}
+
+// Yeni duyuruyu listenin en sonuna ekler.
+// Son dugumun nexti her zaman ilk dugumu gosterir
+void duyuruEkle(string metin) {
+    DuyuruDugum* yeni = new DuyuruDugum;
+    yeni->metin = metin;
+
+    if (sonDuyuru == NULL) {
+        // Tek dugum kendini gosterir
+        yeni->next = yeni;
+    } else {
+        yeni->next = sonDuyuru->next;
+        sonDuyuru->next = yeni;
+    }
+    sonDuyuru = yeni;
+}
+
+// ilk duyurudan baslayip yazdirir
+// Tekrar ilk dugume gelince durdugu icin sonsuz donguye girmez.
+void duyuruListele() {
+    if (sonDuyuru == NULL) {
+        cout << "Duyuru panosu bos." << endl;
+        return;
+    }
+
+    DuyuruDugum* ilk = sonDuyuru->next;
+    DuyuruDugum* gecici = ilk;
+    int sira = 1;
+    do {
+        cout << sira << ". " << gecici->metin << endl;
+        sira++;
+        gecici = gecici->next;
+    } while (gecici != ilk);
+
+    cout << "(Bir tur tamamlandi, tekrar ilk duyuruya donuldu: "
+         << ilk->metin << ")" << endl;
 }
 
 void modul1Menu() {
