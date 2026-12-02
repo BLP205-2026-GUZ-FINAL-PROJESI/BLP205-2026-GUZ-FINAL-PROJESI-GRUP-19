@@ -58,7 +58,7 @@ void kitabiBasaEkle(Kitap k) {
     kitapBas = yeni;
 }
 
-// Kitaplari sondan basa prev baglantisiyla yazdirir.
+// Kitaplari sondan basa prev ile yazdirir.
 void geriListele() {
     if (kitapSon == NULL) {
         cout << "Katalogda kitap yok." << endl;
@@ -69,6 +69,68 @@ void geriListele() {
         kitapYazdir(gecici->veri);
         gecici = gecici->prev;
     }
+}
+
+// Verilen IDye sahip kitabin dugumunu bulur eger yoksa NULL dondurur.
+KitapDugum* kitapBul(int id) {
+    KitapDugum* gecici = kitapBas;
+    while (gecici != NULL) {
+        if (gecici->veri.id == id) {
+            return gecici;
+        }
+        gecici = gecici->next;
+    }
+    return NULL;
+}
+
+// Yeni kitabi IDsi hedefID olan kitabin onune ekliyor.
+// Hedef bulunamazsa false donduruyor.
+bool kitabiArayaEkle(int hedefId, Kitap k) {
+    KitapDugum* hedef = kitapBul(hedefId);
+    if (hedef == NULL) {
+        return false;
+    }
+
+    // Hedef eger ilk dugumse bu islem basa eklemeyle ayni
+    if (hedef == kitapBas) {
+        kitabiBasaEkle(k);
+        return true;
+    }
+
+    KitapDugum* yeni = new KitapDugum;
+    yeni->veri = k;
+    yeni->prev = hedef->prev;
+    yeni->next = hedef;
+
+    hedef->prev->next = yeni;
+    hedef->prev = yeni;
+    return true;
+}
+
+// ID'si verilen kitabi listeden cikariyor ve bellegini geri veriyor.
+// Kitap bulunamazsa false donduruyor.
+bool kitabiSil(int id) {
+    KitapDugum* silinecek = kitapBul(id);
+    if (silinecek == NULL) {
+        return false;
+    }
+
+    // kendinden onceki dugumun next baglantisini duzeltir
+    if (silinecek->prev != NULL) {
+        silinecek->prev->next = silinecek->next;
+    } else {
+        kitapBas = silinecek->next;
+    }
+
+    // kendinden sonra gelen dugumun prev baglantisini duzeltir
+    if (silinecek->next != NULL) {
+        silinecek->next->prev = silinecek->prev;
+    } else {
+        kitapSon = silinecek->prev;
+    }
+
+    delete silinecek;
+    return true;
 }
 
 void modul1Menu() {
