@@ -42,6 +42,35 @@ void ileriListele() {
     }
 }
 
+// Yeni kitabi listenin en basina ekler.
+// Liste bossa yeni dugum hem listenin basi hem de sonu olur.
+void kitabiBasaEkle(Kitap k) {
+    KitapDugum* yeni = new KitapDugum;
+    yeni->veri = k;
+    yeni->prev = NULL;
+    yeni->next = kitapBas;
+
+    if (kitapBas == NULL) {
+        kitapSon = yeni;
+    } else {
+        kitapBas->prev = yeni;
+    }
+    kitapBas = yeni;
+}
+
+// Kitaplari sondan basa prev baglantisiyla yazdirir.
+void geriListele() {
+    if (kitapSon == NULL) {
+        cout << "Katalogda kitap yok." << endl;
+        return;
+    }
+    KitapDugum* gecici = kitapSon;
+    while (gecici != NULL) {
+        kitapYazdir(gecici->veri);
+        gecici = gecici->prev;
+    }
+}
+
 void modul1Menu() {
     // daha sonra doldurulacak
 }
