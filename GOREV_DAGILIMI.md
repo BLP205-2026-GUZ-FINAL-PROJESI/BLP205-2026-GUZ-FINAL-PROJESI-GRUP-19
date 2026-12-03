@@ -22,8 +22,8 @@ Fonksiyon isimleri plandir; kod yazildikca gercek adlarla guncellenecektir.
 ## 2. Ahmet Baran Demir - Modul 2
 
 - **Dosyalar:** `modul2.h`, `modul2.cpp`
-- **Yazacagi fonksiyonlar:** Bagli liste tabanli yiginda `stackPush`, `stackPop`, `stackPeek`, `stackListele`; kuyrukta `queueEnqueue`, `queueDequeue`, `queueListele`; yigin ve kuyruk bellek temizleme.
-- **Test edecegi bolumler:** Bos yigin ve bos kuyruk durumlari, LIFO ve FIFO sirasinin korunmasi.
+- **Yazdigi fonksiyonlar:** Bagli liste tabanli yiginda `stackPush`, `stackPop`, `stackPeek`, `stackListele`; bagli liste tabanli kuyrukta `queueEnqueue`, `queueDequeue`, `queueListele`; `yiginiTemizle`, `kuyruguTemizle`, `modul2OrnekVeriYukle`, `modul2Menu`. Yardimcilar: `modul2SayiAl`, `modul2MetinAl`.
+- **Test ettigi bolumler:** Bos yiginda Peek/Pop ve bos kuyrukta Dequeue (program cokmeden mesaj veriyor), yiginda LIFO ve kuyrukta FIFO sirasinin korunmasi, kuyruk tamamen bosaldiktan sonra yeniden ekleme, kuyruk islemlerinin islem gecmisi yiginina kaydedilmesi, gecersiz menu secimi (`9`) ve harf girisi (`abc`), bos ogrenci numarasi/ad/kitap girisi, bosluk iceren ad ve kitap adlari, giris kapandiginda sonsuz donguye girmeme, temizleme sonrasi bellek sizintisi olmamasi.
 - **Ortak calismalar:**
 
 ## 3. Rızkullah Yasin Balkış - Modul 3
