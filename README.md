@@ -105,7 +105,7 @@ Modul 3 - Quick Sort ve Binary Search:
 
 ![Modul 3](ekrangoruntuleri/modul3.png)
 
-Modul 4 - Kampus grafi:
+Modul 4 - DFS gezinme:
 
 ![Modul 4](ekrangoruntuleri/modul4.png)
 
