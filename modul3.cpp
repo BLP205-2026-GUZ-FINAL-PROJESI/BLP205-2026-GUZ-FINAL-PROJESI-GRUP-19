@@ -43,6 +43,29 @@ void diziyiYazdir(Kitap dizi[], int n) {
     }
 }
 
+// Kitaplari sayfa sayisina gore kucukten buyuge Bubble Sort ile siralar.
+void bubbleSortSayfa(Kitap dizi[], int n, int& karsilastirma, int& takas) {
+    karsilastirma = 0;
+    takas = 0;
+
+    for (int i = 0; i < n - 1; i++) {
+        bool takasOldu = false;
+        for (int j = 0; j < n - 1 - i; j++) {
+            karsilastirma++;
+            if (dizi[j].sayfaSayisi > dizi[j + 1].sayfaSayisi) {
+                Kitap gecici = dizi[j];
+                dizi[j] = dizi[j + 1];
+                dizi[j + 1] = gecici;
+                takas++;
+                takasOldu = true;
+            }
+        }
+        if (!takasOldu) {
+            break;
+        }
+    }
+}
+
 // Modul 3 alt menusu (daha sonra doldurulcak).
 void modul3Menu() {
     cout << "Modul 3 menusu hazirlaniyor." << endl;
