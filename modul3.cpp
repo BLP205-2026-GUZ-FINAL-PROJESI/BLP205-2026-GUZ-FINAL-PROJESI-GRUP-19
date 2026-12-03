@@ -89,6 +89,43 @@ void insertionSortSayfa(Kitap dizi[], int n, int& karsilastirma, int& kaydirma) 
     }
 }
 
+// Diziyi son eleman etrafında boler ve son eleman yeni indisini dondururur.
+int quickSortBolme(Kitap dizi[], int sol, int sag, int& karsilastirma, int& takas) {
+    int pivot = dizi[sag].id;
+    int i = sol - 1;
+
+    for (int j = sol; j < sag; j++) {
+        karsilastirma++;
+        if (dizi[j].id <= pivot) {
+            i++;
+            if (i != j) {
+                Kitap gecici = dizi[i];
+                dizi[i] = dizi[j];
+                dizi[j] = gecici;
+                takas++;
+            }
+        }
+    }
+
+    if (i + 1 != sag) {
+        Kitap gecici = dizi[i + 1];
+        dizi[i + 1] = dizi[sag];
+        dizi[sag] = gecici;
+        takas++;
+    }
+
+    return i + 1;
+}
+
+// Kitaplari IDye gore kucukten buyuge Quick Sortla siralar.
+void quickSortID(Kitap dizi[], int sol, int sag, int& karsilastirma, int& takas) {
+    if (sol < sag) {
+        int pivotIndis = quickSortBolme(dizi, sol, sag, karsilastirma, takas);
+        quickSortID(dizi, sol, pivotIndis - 1, karsilastirma, takas);
+        quickSortID(dizi, pivotIndis + 1, sag, karsilastirma, takas);
+    }
+}
+
 // Modul 3 alt menusu (daha sonra doldurulcak).
 void modul3Menu() {
     cout << "Modul 3 menusu hazirlaniyor." << endl;
