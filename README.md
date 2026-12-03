@@ -50,18 +50,57 @@ Program acilirken ornek kitaplar, duyurular, odunc talepleri ve kampus grafi bel
 
 Program acildiginda kullaniciya ana menu sunulur ve secilen modulun alt menusune gecilir:
 
-- `[1]` Modul 1 - Bagli Listeler ve Dosya Islemleri
-- `[2]` Modul 2 - Yigin (Stack) ve Kuyruk (Queue)
-- `[3]` Modul 3 - Siralama ve Arama Algoritmalari
-- `[4]` Modul 4 - Graf ve Kampus Rota Analizi
-  - `1.` Kampus Binalari Komsuluk Matrisini Goruntule (2B Dizi)
-  - `2.` Graf BFS (Genislik Oncelikli Arama) Gezinmesi
-  - `3.` Graf DFS (Derinlik Oncelikli Arama) Gezinmesi
-  - `4.` Iki Kampus Binasi Arasi En Kisa Rota (Dijkstra Algoritmasi)
-  - `0.` Ana Menuye Don
-- `[0]` Bellegi Temizle ve Cikis
+| Ana menu | Alt menu secenekleri |
+|---|---|
+| `[1]` Modul 1 | Basa ekle, sona ekle, hedef ID oncesine ekle, IDyle sil, bastan sona listele (next), sondan basa listele (prev), katalog analizi, duyurulari goruntule, duyuru ekle, dosyaya yaz ve dosyadan oku |
+| `[2]` Modul 2 | Kuyruga ogrenci ekle (Enqueue), siradakine kitap ver (Dequeue), kuyrugu listele (FIFO), islem gecmisini goruntule (LIFO), son islemi gor (Peek), son islemi geri al (Pop) |
+| `[3]` Modul 3 | Bubble Sort ve Insertion Sort karsilastirmasi (sayfa sayisina gore), Quick Sort (ID'ye gore) ve Binary Search |
+| `[4]` Modul 4 | Komsuluk matrisi, BFS gezinme, DFS gezinme, Dijkstra en kisa rota |
+| `[0]` | Bellegi temizle ve cikis |
 
-## Ornek Kullanim (Modul 4)
+Her alt menude `0` ile ana menuye donulur.
+
+## Ornek Kullanim
+
+Asagidaki ciktilar programin acilista yukledigi ornek verilerle alindi.
+
+**Modul 1 - Katalog analizi** (menu 7, sayfa esigi 400):
+
+```text
+Toplam kitap sayisi   : 5
+Toplam sayfa sayisi   : 1920
+Ortalama sayfa sayisi : 384
+En az sayfa sayisi    : 103 | Kurk Mantolu Madonna | Sabahattin Ali | 160 sayfa
+En cok sayfa sayisi   : 104 | Nutuk | Mustafa Kemal Ataturk | 600 sayfa
+
+400 sayfadan fazla olan kitaplar:
+101 | Sefiller | Victor Hugo | 450 sayfa
+104 | Nutuk | Mustafa Kemal Ataturk | 600 sayfa
+105 | Suc ve Ceza | Fyodor Dostoyevski | 520 sayfa
+```
+
+**Modul 2 - Kitap verme ve islem gecmisi** (menu 2, sonra menu 4):
+
+```text
+Ali Yilmaz (202507012101) ogrencisine 'Sefiller' kitabi verildi.
+
+--- Islem Gecmisi (en yeni en ustte) ---
+1. Kitap verildi: 202507012101 - Sefiller
+2. Siraya eklendi: 202507012103 - Mehmet Demir
+3. Siraya eklendi: 202507012102 - Ayse Kaya
+```
+
+**Modul 3 - Siralama karsilastirmasi ve arama** (menu 1, sonra menu 2 ile ID 999 arama):
+
+```text
+--- Karsilastirma Ozeti ---
+Bubble Sort    : 9 karsilastirma, 4 takas
+Insertion Sort : 6 karsilastirma, 4 kaydirma
+
+Bulunamadi: 999 ID'li kitap katalogda yok. (Adim sayisi: 3)
+```
+
+**Modul 4 - Dijkstra en kisa rota**
 
 Kampus grafi, proje yonergesindeki 6 referans birimden olusur:
 1. Merkez Kutuphane
