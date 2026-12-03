@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 #include "modul1.h"
-//#include "modul2.h"   // Modul 2 eklenince acilacak
+#include "modul2.h"
 #include "modul3.h"
 #include "modul4.h"
 
@@ -43,19 +43,19 @@ static void anaMenuyuYazdir() {
     cout << "-----------------------------------------------------------------" << endl;
 }
 
-// Programdan cikarken tum dibnamik bellek alanlarini temizler.
+// Programdan cikarken tum dinamik bellek alanlarini temizler.
 static void tumBellegiTemizle() {
     kitapListesiniTemizle();
     duyuruListesiniTemizle();
-    // yiginiTemizle();     
-    // kuyruguTemizle();  
+    yiginiTemizle();
+    kuyruguTemizle();
     cout << "Tum dinamik bellek temizlendi." << endl;
 }
 
 int main() {
     // Program acilirken her modul icin ornek veriler yukler
     modul1OrnekVeriYukle();
-    // modul2OrnekVeriYukle();
+    modul2OrnekVeriYukle();
     komsulukMatrisiOlustur();
     cout << "[OK] Ornek veriler bellege yuklendi." << endl;
 
@@ -69,8 +69,7 @@ int main() {
                 modul1Menu();
                 break;
             case 2:
-                // modul2Menu();    
-                cout << "Modul 2 henuz eklenmedi." << endl;
+                modul2Menu();
                 break;
             case 3:
                 modul3Menu();
