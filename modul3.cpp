@@ -66,6 +66,29 @@ void bubbleSortSayfa(Kitap dizi[], int n, int& karsilastirma, int& takas) {
     }
 }
 
+// Kitaplari sayfa sayisina gore kucukten buyuge Insertion Sort ile siralar.
+void insertionSortSayfa(Kitap dizi[], int n, int& karsilastirma, int& kaydirma) {
+    karsilastirma = 0;
+    kaydirma = 0;
+
+    for (int i = 1; i < n; i++) {
+        Kitap anahtar = dizi[i];
+        int j = i - 1;
+
+        while (j >= 0) {
+            karsilastirma++;
+            if (dizi[j].sayfaSayisi > anahtar.sayfaSayisi) {
+                dizi[j + 1] = dizi[j];
+                kaydirma++;
+                j--;
+            } else {
+                break;
+            }
+        }
+        dizi[j + 1] = anahtar;
+    }
+}
+
 // Modul 3 alt menusu (daha sonra doldurulcak).
 void modul3Menu() {
     cout << "Modul 3 menusu hazirlaniyor." << endl;
