@@ -141,6 +141,90 @@ void modul2OrnekVeriYukle() {
     queueEnqueue(t3);
 }
 
-// Modul 2 alt menusu sonraki adimlarda doldurulacak
+// Kullanicidan sayi alir, harf girilirse tekrar sorar
+int modul2SayiAl(string mesaj) {
+    int sayi;
+    while (true) {
+        cout << mesaj;
+        cin >> sayi;
+        if (cin.eof()) {
+            return 0;   // giris kapandiysa menuden cik, sonsuz donguye girme
+        }
+        if (cin.fail()) {
+            cout << "Gecersiz giris, lutfen sayi giriniz." << endl;
+            cin.clear();               // hata durumunu sifirla
+            cin.ignore(10000, '\n');   // hatali yaziyi satirdan at
+        } else {
+            cin.ignore(10000, '\n');   // sayidan sonra kalan Enter'i temizle
+            return sayi;
+        }
+    }
+}
+
+// Kullanicidan bosluk iceren bir metin alir, bos birakilirsa tekrar sorar
+string modul2MetinAl(string mesaj) {
+    string metin;
+    while (true) {
+        cout << mesaj;
+        if (!getline(cin, metin)) {
+            return "";   // giris kapandiysa
+        }
+        if (metin != "") {
+            return metin;
+        }
+        cout << "Bu alan bos birakilamaz." << endl;
+    }
+}
+
+// Modul 2 alt menusu, 0 secilince ana menuye doner
 void modul2Menu() {
+    int secim;
+    do {
+        cout << endl;
+        cout << "--- [MODUL 2: YIGIN (STACK) & KUYRUK (QUEUE)] ---" << endl;
+        cout << "1. Odunc Sirasina Ogrenci Ekle (Queue - Enqueue)" << endl;
+        cout << "2. Siradaki Ogrenciye Kitap Ver ve Cikar (Queue - Dequeue)" << endl;
+        cout << "3. Bekleyen Ogrenci Kuyrugunu Listele (FIFO)" << endl;
+        cout << "4. Islem Gecmisi Yiginini Goruntule (Stack - LIFO)" << endl;
+        cout << "5. En Son Yapilan Islemi Gor (Stack - Peek/Top)" << endl;
+        cout << "6. Son Islemi Geri Al / Yigindan Cikar (Stack - Pop/Undo)" << endl;
+        cout << "0. Ana Menuye Don" << endl;
+        secim = modul2SayiAl("Alt Seciminiz: ");
+
+        switch (secim) {
+            case 1: {
+                OgrenciTalep talep;
+                talep.ogrenciNo = modul2MetinAl("Ogrenci numarasi: ");
+                talep.adSoyad = modul2MetinAl("Ad Soyad: ");
+                talep.kitapAdi = modul2MetinAl("Talep edilen kitap: ");
+                if (cin.eof()) {
+                    secim = 0;   // giris kapandiysa yarim kaydi ekleme
+                    break;
+                }
+                queueEnqueue(talep);
+                cout << "Ogrenci " << talep.ogrenciNo << " siraya eklendi." << endl;
+                break;
+            }
+            case 2:
+                queueDequeue();
+                break;
+            case 3:
+                queueListele();
+                break;
+            case 4:
+                stackListele();
+                break;
+            case 5:
+                stackPeek();
+                break;
+            case 6:
+                stackPop();
+                break;
+            case 0:
+                cout << "Ana menuye donuluyor..." << endl;
+                break;
+            default:
+                cout << "Gecersiz secim, lutfen 0-6 arasi bir sayi giriniz." << endl;
+        }
+    } while (secim != 0);
 }
