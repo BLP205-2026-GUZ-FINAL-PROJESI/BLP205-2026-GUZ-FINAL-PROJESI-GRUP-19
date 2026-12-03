@@ -74,6 +74,27 @@ void queueEnqueue(OgrenciTalep talep) {
     stackPush("Siraya eklendi: " + talep.ogrenciNo + " - " + talep.adSoyad);
 }
 
+// Siradaki ilk ogrenciye kitabi verir ve onu kuyruktan cikarir
+bool queueDequeue() {
+    if (kuyrukBas == NULL) {
+        cout << "Kuyruk bos, kitap verilecek ogrenci yok." << endl;
+        return false;
+    }
+    OgrenciDugum* cikan = kuyrukBas;   // bastaki ogrenciyi kaybetmemek icin tut
+    kuyrukBas = kuyrukBas->next;       // sira bir sonraki ogrenciye gecer
+
+    if (kuyrukBas == NULL) {
+        kuyrukSon = NULL;   // son ogrenci de ciktiysa kuyruk tamamen bos
+    }
+
+    cout << cikan->veri.adSoyad << " (" << cikan->veri.ogrenciNo << ") ogrencisine '"
+         << cikan->veri.kitapAdi << "' kitabi verildi." << endl;
+    stackPush("Kitap verildi: " + cikan->veri.ogrenciNo + " - " + cikan->veri.kitapAdi);
+
+    delete cikan;
+    return true;
+}
+
 // Kuyrugu bastan sona yazdirir (ilk gelen ilk gorunur)
 void queueListele() {
     if (kuyrukBas == NULL) {
