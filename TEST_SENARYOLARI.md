@@ -59,3 +59,23 @@ Siralama oncesi liste: 110 (300), 101 (450), 102 (190), 103 (160), 104 (600), 10
 | Bos katalog | Kitap yokken menu 1 ve 2 | Hata vermeden mesaj | Ikisinde de "Katalogda kitap yok." yazdi |
 | Gecersiz secim | 5 | Hata mesaji | "Gecersiz secim! Lutfen 0, 1 veya 2 giriniz." |
 | Harf girisi | abc | Program cokmemeli | "Gecersiz giris!" yazip tekrar sordu |
+
+Modul 4 - Graf ve Kampus Rota Analizi
+Test verisi: programda hazir olan 6 binalik kampus grafi. 1 Merkez Kutuphane, 2 MYO Bilgisayar Lab,
+3 Muhendislik, 4 Ogrenci Isleri, 5 Yemekhane, 6 Konferans Salonu.
+
+| Test | Girdi | Beklenen sonuc | Gerceklesen sonuc |
+|---|---|---|---|
+| Komsuluk matrisi | Menu 1 | 6x6 tablo cikmali yol yoksa 0 yazmali | tablo dogru cikti, 1-2 arasi 120, 1-5 arasi 0 |
+| BFS | Menu 2, baslangic 1 | once 1 in komsularinig gezmesi sonra digerlerini gezmesi | 1 -> 2 -> 3 -> 4 -> 5 -> 6 |
+| DFS | Menu 3, baslangic 1 | bir yoldan sonuna kadar gidip geri donmesi | 1 -> 2 -> 3 -> 6 -> 4 -> 5 |
+| DFS baska baslangic | Menu 3, baslangic 2 | sira farkli olmali | 2 -> 1 -> 3 -> 6 -> 4 -> 5 |
+| Dijkstra uzun yol | Menu 4, 1 den 6 ya | en kisa 360m bulmasi lazim | 360 metre, 1 -> 4 -> 5 -> 6. 1-4-6 dan gitse 450 m oluyor |
+| Dijkstra direkt yol | Menu 4, 2 den 5 e | 250m direkt gitmeli | 250 metre, 2 -> 5 |
+| Dijkstra ara durak | Menu 4, 2 den 6 ya | 3 ten gecip 270m olmali | 270 metre, 2 -> 3 -> 6 |
+| Ayni bina | Menu 4, 3 ten 3 e | 0 metre cikti olmasi | 0 metre, rota sadece Muhendislik Binasi |
+| Olmayan bina | 7 ve 0 | uyari vermesi lazim | "Gecersiz bina numarasi!" yazdi alt menuye geri dondu |
+| Bina yerine harf | abc | cokmemesi lazim | "Hatali giris! Lutfen bir tam sayi giriniz." |
+| Gecersiz secim | 9 | gecersiz secim yazmasi | "Gecersiz secim! Lutfen 0-4 arasinda..." |
+| Harf girisi | xyz | cokmeden tekrar sormasi | "Hatali giris!" yazip tekrar sordu |
+| Bellek | hepsini deneyip 0 ile cikis | sizinti olmamasi lazim | macOS leaks araci: 0 leaks |
