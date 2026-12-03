@@ -10,8 +10,6 @@
 | 3 | Rızkullah Yasin Balkış | 202507012034 | yasinbalkis | Modul 3 - Siralama ve Arama Algoritmalari |
 | 4 | Mert Tunç Pervane | 202507012049 | Odlizz | Modul 4 - Graf ve Kampus Rota Analizi |
 
-Fonksiyon isimleri plandir; kod yazildikca gercek adlarla guncellenecektir.
-
 ## 1. Yavuz Buğra Sorguç - Modul 1
 
 - **Dosyalar:** `ortak.h`, `modul1.h`, `modul1.cpp`, `main.cpp`
@@ -24,7 +22,7 @@ Fonksiyon isimleri plandir; kod yazildikca gercek adlarla guncellenecektir.
 - **Dosyalar:** `modul2.h`, `modul2.cpp`
 - **Yazdigi fonksiyonlar:** Bagli liste tabanli yiginda `stackPush`, `stackPop`, `stackPeek`, `stackListele`; bagli liste tabanli kuyrukta `queueEnqueue`, `queueDequeue`, `queueListele`; `yiginiTemizle`, `kuyruguTemizle`, `modul2OrnekVeriYukle`, `modul2Menu`. Yardimcilar: `modul2SayiAl`, `modul2MetinAl`.
 - **Test ettigi bolumler:** Bos yiginda Peek/Pop ve bos kuyrukta Dequeue (program cokmeden mesaj veriyor), yiginda LIFO ve kuyrukta FIFO sirasinin korunmasi, kuyruk tamamen bosaldiktan sonra yeniden ekleme, kuyruk islemlerinin islem gecmisi yiginina kaydedilmesi, gecersiz menu secimi (`9`) ve harf girisi (`abc`), bos ogrenci numarasi/ad/kitap girisi, bosluk iceren ad ve kitap adlari, giris kapandiginda sonsuz donguye girmeme, temizleme sonrasi bellek sizintisi olmamasi.
-- **Ortak calismalar:**
+- **Ortak calismalar:** `main.cpp` ile entegrasyon icin `modul2OrnekVeriYukle`, `modul2Menu`, `yiginiTemizle` ve `kuyruguTemizle` fonksiyonlarinin hazirlanmasi; ornek odunc taleplerinde Modul 1 katalogundaki kitaplarin kullanilmasi; `TEST_SENARYOLARI.md` dosyasina Modul 2 testlerinin eklenmesi.
 
 ## 3. Rızkullah Yasin Balkış - Modul 3
 
