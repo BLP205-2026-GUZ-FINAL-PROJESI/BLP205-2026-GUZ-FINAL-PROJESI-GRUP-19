@@ -3,7 +3,7 @@
 BLP 205 - Veri Yapilari | Final Projesi | 2026-2027 Guz Donemi
 Dogus Universitesi MYO - Bilgisayar Programciligi
 
-Durum: Gelistirme Asamasinda
+Durum: Tamamlandi
 
 ## Projenin Amaci
 
@@ -33,7 +33,7 @@ Ayrintili gorev dagilimi icin: [GOREV_DAGILIMI.md](GOREV_DAGILIMI.md)
 
 Program C++11 veya uzeri bir derleyici (`g++`) ile derlenebilir.
 
-### Tum Proje (Entegrasyon Tamamlandiginda)
+Proje klasorunde su komutla derlenir:
 
 ```bash
 g++ -std=c++11 main.cpp modul1.cpp modul2.cpp modul3.cpp modul4.cpp -o kutuphane
@@ -44,13 +44,7 @@ Calistirma:
 - **Windows (PowerShell / CMD):** `.\kutuphane.exe`
 - **Linux / macOS:** `./kutuphane`
 
-### Modul 4 Bagimsiz Test Derlemesi
-
-Modul 4 tek basina test edilmek istendiginde `modul4Menu()` fonksiyonunu cagiran kisa bir test dosyasiyla derlenebilir:
-
-```bash
-g++ -std=c++11 -Wall -Wextra modul4.cpp test4.cpp -o test4
-```
+Program acilirken ornek kitaplar, duyurular, odunc talepleri ve kampus grafi bellege yuklenir. Ana menuden `0` ile cikildiginda tum dinamik bellek temizlenir.
 
 ## Menu Ozeti
 
@@ -113,5 +107,5 @@ Test senaryolari icin `TEST_SENARYOLARI.md` dosyasina bakabilirsiniz.
 
 ## Bilinen Sinirliliklar ve Notlar
 
-- Tum C++ kod tanimlayicilari, yorumlar ve konsol ciktilari yonerge geregi yalnizca ASCII karakterler kullanir.
+- Tum C++ kod tanimlayicilari, yorumlar,konsol ciktilari yonerge geregi yalnizca ASCII karakterler kullanir.
 - Modul 4'te kullanici arayuzu bina numaralarini `1-6` araliginda alir ve fonksiyonlara `0-5` indeks olarak iletir; aralik disi veya sayisal olmayan girislerde uyari verilir.
