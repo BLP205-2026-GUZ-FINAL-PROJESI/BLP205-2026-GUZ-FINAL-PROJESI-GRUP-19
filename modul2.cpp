@@ -55,6 +55,42 @@ void stackListele() {
     }
 }
 
+// Yeni ogrenciyi kuyrugun sonuna ekler
+void queueEnqueue(OgrenciTalep talep) {
+    OgrenciDugum* yeni = new OgrenciDugum;
+    yeni->veri = talep;
+    yeni->next = NULL;   // sona eklenecegi icin arkasinda kimse yok
+
+    if (kuyrukSon == NULL) {
+        // kuyruk bossa ilk ogrenci hem bas hem son olur
+        kuyrukBas = yeni;
+        kuyrukSon = yeni;
+    } else {
+        kuyrukSon->next = yeni;   // eski sondaki ogrenci yeniyi gosterir
+        kuyrukSon = yeni;         // artik en sonda yeni ogrenci var
+    }
+
+    cout << "Ogrenci " << talep.ogrenciNo << " siraya eklendi." << endl;
+    stackPush("Siraya eklendi: " + talep.ogrenciNo + " - " + talep.adSoyad);
+}
+
+// Kuyrugu bastan sona yazdirir (ilk gelen ilk gorunur)
+void queueListele() {
+    if (kuyrukBas == NULL) {
+        cout << "Bekleyen ogrenci yok, kuyruk bos." << endl;
+        return;
+    }
+    cout << "--- Odunc Kitap Bekleyen Ogrenciler ---" << endl;
+    OgrenciDugum* gezici = kuyrukBas;
+    int sira = 1;
+    while (gezici != NULL) {
+        cout << sira << ". sirada: " << gezici->veri.ogrenciNo << " - "
+             << gezici->veri.adSoyad << " - Kitap: " << gezici->veri.kitapAdi << endl;
+        gezici = gezici->next;
+        sira++;
+    }
+}
+
 // Modul 2 alt menusu sonraki adimlarda doldurulacak
 void modul2Menu() {
 }
