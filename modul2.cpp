@@ -70,7 +70,6 @@ void queueEnqueue(OgrenciTalep talep) {
         kuyrukSon = yeni;         // artik en sonda yeni ogrenci var
     }
 
-    cout << "Ogrenci " << talep.ogrenciNo << " siraya eklendi." << endl;
     stackPush("Siraya eklendi: " + talep.ogrenciNo + " - " + talep.adSoyad);
 }
 
@@ -110,6 +109,36 @@ void queueListele() {
         gezici = gezici->next;
         sira++;
     }
+}
+
+// Yigindaki tum dugumleri siler (program kapanirken)
+void yiginiTemizle() {
+    while (yiginUst != NULL) {
+        IslemDugum* sonraki = yiginUst->next;   // silmeden once alttakini kaydet
+        delete yiginUst;
+        yiginUst = sonraki;
+    }
+    // dongu bitince yiginUst zaten NULL
+}
+
+// Kuyruktaki tum dugumleri siler (program kapanirken)
+void kuyruguTemizle() {
+    while (kuyrukBas != NULL) {
+        OgrenciDugum* sonraki = kuyrukBas->next;   // silmeden once arkadakini kaydet
+        delete kuyrukBas;
+        kuyrukBas = sonraki;
+    }
+    kuyrukSon = NULL;
+}
+
+// Program acilisinda kuyruga ve yigina ornek veriler ekler
+void modul2OrnekVeriYukle() {
+    OgrenciTalep t1 = {"202507012101", "Ali Yilmaz", "Sefiller"};
+    OgrenciTalep t2 = {"202507012102", "Ayse Kaya", "Simyaci"};
+    OgrenciTalep t3 = {"202507012103", "Mehmet Demir", "Nutuk"};
+    queueEnqueue(t1);
+    queueEnqueue(t2);
+    queueEnqueue(t3);
 }
 
 // Modul 2 alt menusu sonraki adimlarda doldurulacak
