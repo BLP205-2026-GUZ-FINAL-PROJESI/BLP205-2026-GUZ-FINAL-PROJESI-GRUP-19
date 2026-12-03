@@ -89,7 +89,7 @@ void insertionSortSayfa(Kitap dizi[], int n, int& karsilastirma, int& kaydirma) 
     }
 }
 
-// Diziyi son eleman etrafında boler ve son eleman yeni indisini dondururur.
+// Diziyi son eleman etrafinda boler ve son eleman yeni indisini dondururur.
 int quickSortBolme(Kitap dizi[], int sol, int sag, int& karsilastirma, int& takas) {
     int pivot = dizi[sag].id;
     int i = sol - 1;
@@ -124,6 +124,28 @@ void quickSortID(Kitap dizi[], int sol, int sag, int& karsilastirma, int& takas)
         quickSortID(dizi, sol, pivotIndis - 1, karsilastirma, takas);
         quickSortID(dizi, pivotIndis + 1, sag, karsilastirma, takas);
     }
+}
+
+// IDye gore sirali dizide ikili arama yapar sonucu bulursa indisini bulamazsa -1 dondurur.
+int binarySearchID(Kitap dizi[], int n, int arananId, int& adimSayisi) {
+    adimSayisi = 0;
+    int sol = 0;
+    int sag = n - 1;
+
+    while (sol <= sag) {
+        int orta = (sol + sag) / 2;
+        adimSayisi++;
+
+        if (dizi[orta].id == arananId) {
+            return orta;
+        } else if (arananId < dizi[orta].id) {
+            sag = orta - 1;
+        } else {
+            sol = orta + 1;
+        }
+    }
+
+    return -1;
 }
 
 // Modul 3 alt menusu (daha sonra doldurulcak).
