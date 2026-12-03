@@ -148,7 +148,116 @@ int binarySearchID(Kitap dizi[], int n, int arananId, int& adimSayisi) {
     return -1;
 }
 
-// Modul 3 alt menusu (daha sonra doldurulcak).
+// Kullanicidan tam sayi alir hatali giris yapilirsa tekrar ister.
+int modul3SayiAl(string mesaj) {
+    int sayi;
+    while (true) {
+        cout << mesaj;
+        cin >> sayi;
+
+        if (cin.eof()) {
+            return 0;
+        }
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Gecersiz giris! Lutfen bir tam sayi giriniz." << endl;
+        } else {
+            cin.ignore(10000, '\n');
+            return sayi;
+        }
+    }
+}
+
+// Modul 3 alt menusunu gosterir ve secilen islemi calistirir.
 void modul3Menu() {
-    cout << "Modul 3 menusu hazirlaniyor." << endl;
+    Kitap dizi[MAKS_KITAP];
+    int secim;
+
+    do {
+        cout << endl;
+        cout << "--- [MODUL 3: SIRALAMA VE ARAMA ALGORITMALARI] ---" << endl;
+        cout << "1. Bubble Sort vs Insertion Sort (Sayfa Sayisina Gore Karsilastirma)" << endl;
+        cout << "2. Quick Sort (ID'ye Gore) ve Binary Search (Ikili Arama)" << endl;
+        cout << "0. Ana Menuye Don" << endl;
+        secim = modul3SayiAl("Alt Seciminiz: ");
+
+        switch (secim) {
+            case 1: {
+                int n = listedenDiziyeAktar(dizi);
+                if (n == 0) {
+                    cout << "Katalogda kitap yok." << endl;
+                    break;
+                }
+
+                cout << endl << "--- Siralama Oncesi Katalog ---" << endl;
+                diziyiYazdir(dizi, n);
+
+                int bKarsilastirma = 0;
+                int bTakas = 0;
+                bubbleSortSayfa(dizi, n, bKarsilastirma, bTakas);
+
+                cout << endl << "--- Bubble Sort Sonucu (Sayfa Sayisina Gore) ---" << endl;
+                diziyiYazdir(dizi, n);
+                cout << "Bubble Sort -> Karsilastirma: " << bKarsilastirma
+                     << ", Takas: " << bTakas << endl;
+
+                // Adil karsilastirma icin listeyi diziye yeniden aktariyoruz.
+                n = listedenDiziyeAktar(dizi);
+                int iKarsilastirma = 0;
+                int iKaydirma = 0;
+                insertionSortSayfa(dizi, n, iKarsilastirma, iKaydirma);
+
+                cout << endl << "--- Insertion Sort Sonucu (Sayfa Sayisina Gore) ---" << endl;
+                diziyiYazdir(dizi, n);
+                cout << "Insertion Sort -> Karsilastirma: " << iKarsilastirma
+                     << ", Kaydirma: " << iKaydirma << endl;
+
+                cout << endl << "--- Karsilastirma Ozeti ---" << endl;
+                cout << "Bubble Sort    : " << bKarsilastirma << " karsilastirma, "
+                     << bTakas << " takas" << endl;
+                cout << "Insertion Sort : " << iKarsilastirma << " karsilastirma, "
+                     << iKaydirma << " kaydirma" << endl;
+                break;
+            }
+            case 2: {
+                int n = listedenDiziyeAktar(dizi);
+                if (n == 0) {
+                    cout << "Katalogda kitap yok." << endl;
+                    break;
+                }
+
+                int qKarsilastirma = 0;
+                int qTakas = 0;
+                quickSortID(dizi, 0, n - 1, qKarsilastirma, qTakas);
+
+                cout << endl << "--- Quick Sort Sonucu (ID'ye Gore) ---" << endl;
+                diziyiYazdir(dizi, n);
+                cout << "Quick Sort -> Karsilastirma: " << qKarsilastirma
+                     << ", Takas: " << qTakas << endl;
+
+                int arananId = modul3SayiAl("Aranacak Kitap ID: ");
+                int adimSayisi = 0;
+                int indeks = binarySearchID(dizi, n, arananId, adimSayisi);
+
+                if (indeks != -1) {
+                    cout << "Bulundu: ID=" << dizi[indeks].id
+                         << " | " << dizi[indeks].kitapAdi
+                         << " | " << dizi[indeks].yazarAdi
+                         << " | " << dizi[indeks].sayfaSayisi << " sayfa"
+                         << " (Adim sayisi: " << adimSayisi << ")" << endl;
+                } else {
+                    cout << "Bulunamadi: " << arananId
+                         << " ID'li kitap katalogda yok. (Adim sayisi: " << adimSayisi << ")" << endl;
+                }
+                break;
+            }
+            case 0:
+                cout << "Ana menuye donuluyor..." << endl;
+                break;
+            default:
+                cout << "Gecersiz secim! Lutfen 0, 1 veya 2 giriniz." << endl;
+                break;
+        }
+    } while (secim != 0);
 }
