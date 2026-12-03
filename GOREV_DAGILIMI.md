@@ -14,8 +14,8 @@
 
 - **Dosyalar:** `ortak.h`, `modul1.h`, `modul1.cpp`, `main.cpp`
 - **Yazdigi fonksiyonlar:** Cift yonlu bagli listede `kitabiBasaEkle`, `kitabiSonaEkle`, `kitabiArayaEkle`, `kitabiSil`, `ileriListele`, `geriListele`, `katalogAnalizEt`; dairesel listede `duyuruEkle`, `duyuruListele`; `dosyayaYaz`, `dosyadanOku`; `kitapListesiniTemizle`, `duyuruListesiniTemizle`, `modul1OrnekVeriYukle`, `modul1Menu`. Yardimcilar: `kitapYazdir`, `kitapBul`, `sayiAl`, `kitapBilgisiAl`. `main.cpp` icinde ana menu, `menuSecimiAl`, `tumBellegiTemizle`.
-- **Test ettigi bolumler:** Bos liste, basa sona vearaya ekleme, ilk orta son dugum silme, ileri-geri listelemenin ters sirada ayni kayitlari gostermesi, dairesel listenin bir tur sonra durmasi, dosya yazma ve okuma, ayni ID ile kitap ekleme, harf ve gecersiz girisleri, cikista bellek sizintisi olmamasi.
-- **Ortak calismalar:** `Kitap` yapisinin `ortak.h` icinde tanimlanmasi ve Modul 3 ile paylasimi; ana menu (`main.cpp`) ve modullerin birlestirilmesi, acilista ornek verilerin yuklenmesi, cikista tum bellegin temizlenmesi.
+- **Test ettigi bolumler:** Bos liste, basa sona ve araya ekleme, ilk orta son dugum silme, ileri-geri listelemenin ters sirada ayni kayitlari gostermesi, dairesel listenin bir tur sonra durmasi, dosya yazma ve okuma, ayni ID ile kitap ekleme, harf ve gecersiz girisleri, cikista bellek sizintisi olmamasi.
+- **Ortak calismalar:** `Kitap` yapisinin `ortak.h` icinde tanimlanmasi ve Modul 3 ile paylasimi; ana menu (`main.cpp`) ve modullerin birlestirilmesi, acilista ornek verilerin yuklenmesi, cikista tum bellegin temizlenmesi; program ekran goruntuleri.
 
 ## 2. Ahmet Baran Demir - Modul 2
 
@@ -36,4 +36,4 @@
 - **Dosyalar:** `modul4.h`, `modul4.cpp`
 - **Yazdigi fonksiyonlar:** Kampus grafi icin `komsulukMatrisiOlustur`, `matrisiYazdir`, `bfsGezinme`, `dfsGezinme`, `dijkstraEnKisaYol`, `modul4Menu` ve yardimci fonksiyonlar (`birimleriListele`, `tamSayiOku`, `dfsYardimci`).
 - **Test ettigi bolumler:** Komsuluk matrisi goruntuleme, farkli baslangic dugumleriyle BFS/DFS gezinme, Dijkstra en kisa yol ve rota sorgulari (cok adimli rota, ayni baslangic/hedef), gecersiz bina numarasi (1-6 disi), gecersiz menu secimi ve sayisal olmayan girisler.
-- **Ortak calismalar:** Program ekran goruntuleri ve `README.md` dosyasinin derleme, kullanim ve menu ozeti bolumleri.
+- **Ortak calismalar:** `README.md` dosyasinin derleme, kullanim ve menu ozeti bolumleri.

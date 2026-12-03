@@ -87,8 +87,31 @@ En Kisa Mesafe : 360 metre
 Izlenen Rota   : Merkez Kutuphane -> Ogrenci Isleri -> Yemekhane ve Sosyal Alan -> Konferans Salonu
 ```
 
+## Ekran Goruntuleri
+
+Ana menu:
+
+![Ana menu](ekrangoruntuleri/ana_menu.png)
+
+Modul 1 - Kitaplarin bastan sona listelenmesi:
+
+![Modul 1](ekrangoruntuleri/modul1.png)
+
+Modul 2 - Odunc kuyrugunun listelenmesi:
+
+![Modul 2](ekrangoruntuleri/modul2.png)
+
+Modul 3 - Quick Sort ve Binary Search:
+
+![Modul 3](ekrangoruntuleri/modul3.png)
+
+Modul 4 - Kampus grafi:
+
+![Modul 4](ekrangoruntuleri/modul4.png)
+
+Test senaryolari icin `TEST_SENARYOLARI.md` dosyasina bakabilirsiniz.
+
 ## Bilinen Sinirliliklar ve Notlar
 
 - Tum C++ kod tanimlayicilari, yorumlar ve konsol ciktilari yonerge geregi yalnizca ASCII karakterler kullanir.
 - Modul 4'te kullanici arayuzu bina numaralarini `1-6` araliginda alir ve fonksiyonlara `0-5` indeks olarak iletir; aralik disi veya sayisal olmayan girislerde uyari verilir.
-- Modul 2-3 ve `main.cpp` entegrasyonu tamamlandikca ekran goruntuleri ve test senaryolari depoya eklenecektir.
