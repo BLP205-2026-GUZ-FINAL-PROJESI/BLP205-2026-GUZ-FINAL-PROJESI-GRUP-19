@@ -129,3 +129,79 @@ void dfsGezinme(int baslangic) {
     dfsYardimci(baslangic, ziyaretEdildi, ilkMi);
     cout << endl << endl;
 }
+
+void dijkstraEnKisaYol(int baslangic, int hedef) {
+    if (baslangic < 0 || baslangic >= BIRIM_SAYISI || hedef < 0 || hedef >= BIRIM_SAYISI) {
+        cout << "Gecersiz baslangic veya hedef birimi!" << endl;
+        return;
+    }
+
+    int mesafe[BIRIM_SAYISI];
+    int onceki[BIRIM_SAYISI];
+    bool ziyaretEdildi[BIRIM_SAYISI];
+
+    for (int i = 0; i < BIRIM_SAYISI; i++) {
+        mesafe[i] = INT_MAX;
+        onceki[i] = -1;
+        ziyaretEdildi[i] = false;
+    }
+
+    mesafe[baslangic] = 0;
+
+    for (int adim = 0; adim < BIRIM_SAYISI; adim++) {
+        int enKucukDugum = -1;
+        int enKucukMesafe = INT_MAX;
+
+        // Ziyaret edilmemis dugumler arasindan en kisa mesafeli dugumu sec
+        for (int i = 0; i < BIRIM_SAYISI; i++) {
+            if (!ziyaretEdildi[i] && mesafe[i] < enKucukMesafe) {
+                enKucukMesafe = mesafe[i];
+                enKucukDugum = i;
+            }
+        }
+
+        if (enKucukDugum == -1) {
+            break;
+        }
+
+        ziyaretEdildi[enKucukDugum] = true;
+
+        // Secilen dugumun komsularinin mesafelerini guncelle
+        for (int komsu = 0; komsu < BIRIM_SAYISI; komsu++) {
+            int kenarAgirligi = komsulukMatrisi[enKucukDugum][komsu];
+            if (!ziyaretEdildi[komsu] && kenarAgirligi > 0 &&
+                mesafe[enKucukDugum] != INT_MAX &&
+                mesafe[enKucukDugum] + kenarAgirligi < mesafe[komsu]) {
+                mesafe[komsu] = mesafe[enKucukDugum] + kenarAgirligi;
+                onceki[komsu] = enKucukDugum;
+            }
+        }
+    }
+
+    cout << "\n--- DIJKSTRA EN KISA ROTA ---\n";
+    cout << "Baslangic      : " << birimAdlari[baslangic] << endl;
+    cout << "Hedef          : " << birimAdlari[hedef] << endl;
+
+    if (mesafe[hedef] == INT_MAX) {
+        cout << "Secilen iki birim arasinda ulasilabilir bir rota bulunamadi!" << endl << endl;
+        return;
+    }
+
+    // onceki dizisini geriye dogru takip ederek rotayi cikar
+    int rota[BIRIM_SAYISI];
+    int rotaUzunlugu = 0;
+    for (int dugum = hedef; dugum != -1; dugum = onceki[dugum]) {
+        rota[rotaUzunlugu] = dugum;
+        rotaUzunlugu++;
+    }
+
+    cout << "En Kisa Mesafe : " << mesafe[hedef] << " metre" << endl;
+    cout << "Izlenen Rota   : ";
+    for (int i = rotaUzunlugu - 1; i >= 0; i--) {
+        cout << birimAdlari[rota[i]];
+        if (i > 0) {
+            cout << " -> ";
+        }
+    }
+    cout << endl << endl;
+}
