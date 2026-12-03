@@ -386,6 +386,7 @@ void modul1Menu() {
         cout << "10. Katalogu Dosyaya Yaz ve Dosyadan Oku" << endl;
         cout << "0. Ana Menuye Don" << endl;
         secim = sayiAl("Alt Seciminiz: ");
+        cout << endl;
 
         Kitap k;
         switch (secim) {
