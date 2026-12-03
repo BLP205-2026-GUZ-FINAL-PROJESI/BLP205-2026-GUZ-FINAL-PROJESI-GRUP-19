@@ -99,3 +99,33 @@ void bfsGezinme(int baslangic) {
     }
     cout << endl << endl;
 }
+
+static void dfsYardimci(int dugum, bool ziyaretEdildi[], bool& ilkMi) {
+    ziyaretEdildi[dugum] = true;
+
+    if (!ilkMi) {
+        cout << " -> ";
+    }
+    cout << birimAdlari[dugum];
+    ilkMi = false;
+
+    for (int i = 0; i < BIRIM_SAYISI; i++) {
+        if (komsulukMatrisi[dugum][i] > 0 && !ziyaretEdildi[i]) {
+            dfsYardimci(i, ziyaretEdildi, ilkMi);
+        }
+    }
+}
+
+void dfsGezinme(int baslangic) {
+    if (baslangic < 0 || baslangic >= BIRIM_SAYISI) {
+        cout << "Gecersiz baslangic birimi!" << endl;
+        return;
+    }
+
+    bool ziyaretEdildi[BIRIM_SAYISI] = {false};
+    bool ilkMi = true;
+
+    cout << "\n--- DFS Gezinme (" << birimAdlari[baslangic] << ") ---\n";
+    dfsYardimci(baslangic, ziyaretEdildi, ilkMi);
+    cout << endl << endl;
+}
