@@ -22,6 +22,26 @@ Test verisi: acilista yuklenen ornek katalog (101-105) ve 3 duyuru. Bos liste te
 | Harf girisi | abc | cokmemesi  lazim gecersiz giris yazmasi lazim| "Gecersiz giris" yazip tekrar sordu |
 | Bellek | Programdan 0 ile cikis | sizinti olmamasi lazim | macOS leaks araci: 0 leaks |
 
+Modul 2 - Yigin (Stack) ve Kuyruk (Queue)
+Test verisi: acilista kuyruga yuklenen 3 ornek ogrenci (Ali Yilmaz - Sefiller, Ayse Kaya - Simyaci,
+Mehmet Demir - Nutuk). Bos yigin ve bos kuyruk testleri ornek veri yuklenmeden yapildi.
+
+| Test | Girdi | Beklenen sonuc | Gerceklesen sonuc |
+|---|---|---|---|
+| Bos kuyruk | Veri yokken menu 2 ve 3 | Cokmeden mesaj vermeli | "Kuyruk bos, kitap verilecek ogrenci yok.", "Bekleyen ogrenci yok, kuyruk bos." |
+| Bos yigin | Veri yokken menu 4, 5 ve 6 | Cokmeden mesaj vermeli | "Islem gecmisi bos.", "gosterilecek islem yok", "geri alinacak islem yok" |
+| Enqueue | Menu 1, 202507012068, Ahmet Baran Demir, Kurk Mantolu Madonna | Kuyrugun sonuna eklenmeli | "siraya eklendi", listede 4. sirada |
+| Bos alan | Menu 1, ogrenci numarasi bos | Kabul etmemeli, tekrar sormali | "Bu alan bos birakilamaz." yazip tekrar sordu |
+| Bosluklu giris | Ad ve kitap adi bosluklu | Tam kaydedilmeli | "Ahmet Baran Demir", "Kurk Mantolu Madonna" eksiksiz kaydedildi |
+| FIFO sirasi | Menu 2 dort kez | Ilk gelen ilk cikmali | Ali, Ayse, Mehmet, Ahmet sirasiyla kitap aldi |
+| Kuyruk bosaldiktan sonra | Menu 2 (bos), sonra menu 1 ile ekleme | Cokmemeli, yeni ogrenci 1. sirada | "Kuyruk bos..." sonra ekleme calisti, 1. sirada gorundu |
+| Islem gecmisi (LIFO) | Menu 4 | En son islem en ustte | Son eklenen ogrenci 1. sirada, ilk eklenen en altta |
+| Peek | Menu 5 | En ustteki islemi gostermeli, silmemeli | "En son yapilan islem: Kitap verildi: 202507012101 - Sefiller" |
+| Pop | Menu 6 | En ustteki islem cikmali | "Geri alinan islem: Kitap verildi: ... Sefiller", menu 4'te artik yok |
+| Gecersiz secim | 7 | Hata mesaji | "Gecersiz secim, lutfen 0-6 arasi bir sayi giriniz." |
+| Harf girisi | x | Cokmemeli, tekrar sormali | "Gecersiz giris, lutfen sayi giriniz." yazip tekrar sordu |
+| Bellek | Ekleme, cikarma, pop sonrasi 0 ile cikis | Sizinti olmamali | macOS leaks araci: 0 leaks |
+
 Modul 3 - Siralama ve Arama
 Test verisi: Modul 1'in ornek katalogu (ID 101-105) ve listenin basina eklenen bir test kitabi
 (ID 110, "Test Kitabi", 300 sayfa). Ornek katalogdaki IDler zaten sirali oldugu icin 110u basa ekledik,
