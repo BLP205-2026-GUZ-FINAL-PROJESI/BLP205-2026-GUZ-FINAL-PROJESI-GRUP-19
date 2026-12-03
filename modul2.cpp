@@ -17,6 +17,28 @@ void stackPush(string aciklama) {
     yiginUst = yeni;         // artik en ustte yeni dugum var
 }
 
+// En ustteki islemi gosterir, yigini degistirmez
+void stackPeek() {
+    if (yiginUst == NULL) {
+        cout << "Islem gecmisi bos, gosterilecek islem yok." << endl;
+        return;
+    }
+    cout << "En son yapilan islem: " << yiginUst->aciklama << endl;
+}
+
+// En ustteki islemi yigindan cikarir ve siler
+bool stackPop() {
+    if (yiginUst == NULL) {
+        cout << "Islem gecmisi bos, geri alinacak islem yok." << endl;
+        return false;
+    }
+    IslemDugum* silinecek = yiginUst;   // ustu kaybetmemek icin gecici pointer
+    yiginUst = yiginUst->next;          // once ustu bir alta kaydir
+    cout << "Geri alinan islem: " << silinecek->aciklama << endl;
+    delete silinecek;                   // sonra eski ustu sil
+    return true;
+}
+
 // Yigini en ustten alta dogru yazdirir (en son yapilan islem ilk gorunur)
 void stackListele() {
     if (yiginUst == NULL) {
