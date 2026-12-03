@@ -29,8 +29,8 @@ Fonksiyon isimleri plandir; kod yazildikca gercek adlarla guncellenecektir.
 ## 3. Rızkullah Yasin Balkış - Modul 3
 
 - **Dosyalar:** `modul3.h`, `modul3.cpp`
-- **Yazacagi fonksiyonlar:** `listedenDiziyeAktar`, `bubbleSortSayfa`, `insertionSortSayfa`, `quickSortID`, `binarySearchID` (karsilastirma, takas, kaydirma ve adim sayaclari ile).
-- **Test edecegi bolumler:** Siralama sonuclarinin ve sayaclarin dogrulugu, Binary Search'un bulunan ve bulunamayan ID ile denenmesi.
+- **Yazdigi fonksiyonlar:** `listedenDiziyeAktar`, `diziyiYazdir`, `bubbleSortSayfa`, `insertionSortSayfa`, `quickSortBolme`, `quickSortID`, `binarySearchID`, `modul3SayiAl`, `modul3Menu` (karsilastirma, takas, kaydirma ve adim sayaclari ile).
+- **Test ettigi bolumler:** Bubble Sort, Insertion Sort ve Quick Sort sonuclari ile sayaclarin dogrulugu; Binary Search'un bulunan (ID 103) ve bulunamayan (ID 999) kayitlarla denenmesi; bos katalog, gecersiz menu secimi (`5`) ve harf girisi (`abc`) kontrolleri.
 - **Ortak calismalar:** Modul 1 katalog verisiyle entegrasyon, `TEST_SENARYOLARI.md` dosyasinin hazirlanmasi.
 
 ## 4. Mert Tunç Pervane - Modul 4
