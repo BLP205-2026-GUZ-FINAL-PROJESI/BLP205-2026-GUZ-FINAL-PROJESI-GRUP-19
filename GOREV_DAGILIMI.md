@@ -8,7 +8,7 @@
 | 1 | Yavuz Buğra Sorguç | 202507012024 | henwaffles | Modul 1 - Bagli Listeler ve Dosya Islemleri |
 | 2 | Ahmet Baran Demir | 202507012068 | | Modul 2 - Yigin (Stack) ve Kuyruk (Queue) |
 | 3 | Rızkullah Yasin Balkış | 202507012034 | yasinbalkis | Modul 3 - Siralama ve Arama Algoritmalari |
-| 4 | Mert Tunç Pervane | 202507012049 |Odlizz | Modul 4 - Graf ve Kampus Rota Analizi |
+| 4 | Mert Tunç Pervane | 202507012049 | Odlizz | Modul 4 - Graf ve Kampus Rota Analizi |
 
 Fonksiyon isimleri plandir; kod yazildikca gercek adlarla guncellenecektir.
 
@@ -36,6 +36,6 @@ Fonksiyon isimleri plandir; kod yazildikca gercek adlarla guncellenecektir.
 ## 4. Mert Tunç Pervane - Modul 4
 
 - **Dosyalar:** `modul4.h`, `modul4.cpp`
-- **Yazacagi fonksiyonlar:** Kampus grafi icin `komsulukMatrisiOlustur`, `matrisiYazdir`, `bfsGezinme`, `dfsGezinme`, `dijkstraEnKisaYol` (mesafe ve rota yazdirma).
-- **Test edecegi bolumler:** Matris goruntuleme, farkli baslangic dugumleriyle BFS/DFS, en az bir Dijkstra rota sorgusu, gecersiz bina numarasi.
-- **Ortak calismalar:** Program ekran goruntuleri ve README'nin derleme/kullanim bolumleri.
+- **Yazdigi fonksiyonlar:** Kampus grafi icin `komsulukMatrisiOlustur`, `matrisiYazdir`, `bfsGezinme`, `dfsGezinme`, `dijkstraEnKisaYol`, `modul4Menu` ve yardimci fonksiyonlar (`birimleriListele`, `tamSayiOku`, `dfsYardimci`).
+- **Test ettigi bolumler:** Komsuluk matrisi goruntuleme, farkli baslangic dugumleriyle BFS/DFS gezinme, Dijkstra en kisa yol ve rota sorgulari (cok adimli rota, ayni baslangic/hedef), gecersiz bina numarasi (1-6 disi), gecersiz menu secimi ve sayisal olmayan girisler.
+- **Ortak calismalar:** Program ekran goruntuleri ve `README.md` dosyasinin derleme, kullanim ve menu ozeti bolumleri.
